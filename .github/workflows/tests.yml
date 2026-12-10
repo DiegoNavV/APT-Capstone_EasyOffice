@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: Código/easyoffice-backend
+        working-directory: Fase 2/Evidencias Proyecto/Evidencias de Sistema/Aplicación/easyoffice-backend
     # Los tests corren contra un Postgres real (ver tests/conftest.py): recrean su propia
     # base crm_easyoffice_test en este servicio con los mismos archivos de db/init/ que usa
     # Docker en desarrollo, para probar los CHECK/triggers/funciones reales del esquema.
@@ -40,7 +40,7 @@ jobs:
         with:
           python-version: "3.12"
           cache: "pip"
-          cache-dependency-path: Código/easyoffice-backend/requirements.txt
+          cache-dependency-path: Fase 2/Evidencias Proyecto/Evidencias de Sistema/Aplicación/easyoffice-backend/requirements.txt
 
       - name: Instalación de requerimientos
         run: pip install -r requirements.txt
@@ -53,7 +53,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: Código/easyoffice-frontend
+        working-directory: Fase 2/Evidencias Proyecto/Evidencias de Sistema/Aplicación/easyoffice-frontend
     steps:
       - name: Descargar el código
         uses: actions/checkout@v4
@@ -63,7 +63,7 @@ jobs:
         with:
           node-version: "20"
           cache: "npm"
-          cache-dependency-path: Código/easyoffice-frontend/package-lock.json
+          cache-dependency-path: Fase 2/Evidencias Proyecto/Evidencias de Sistema/Aplicación/easyoffice-frontend/package-lock.json
 
       - name: Instalación de dependencias
         run: npm ci
